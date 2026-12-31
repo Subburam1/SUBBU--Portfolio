@@ -13,7 +13,7 @@ Create a production build with `npm run build`.
 
 ## GitHub Pages
 
-The site is configured for the `ravi-gym-stories` repository and deploys automatically from the `main` branch using GitHub Actions.
+The site is configured for the `SUBBU--Portfolio` repository and deploys automatically from the `main` branch using GitHub Actions.
 
 ## Project media
 
