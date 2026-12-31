@@ -72,7 +72,7 @@ export default function Showreel() {
               className="showreel-embed"
               src={profile.showreelEmbedUrl}
               title="Subburam's Instagram reel"
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allow="autoplay; encrypted-media; picture-in-picture"
               allowFullScreen
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
