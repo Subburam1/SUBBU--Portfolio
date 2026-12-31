@@ -23,10 +23,11 @@ export const projects = [
     title: "CINEMATIC\nSTORYTELLING",
     category: "SHORT-FORM / STORY",
     concept:
-      "A compact social story shaped around one clear idea, an immediate visual hook and a deliberate emotional payoff.",
-    contribution: "Add your role and finished edit when this project is ready.",
+      "A cinematic Instagram Reel built around a focused story and a strong visual hook.",
+    contribution: "Video and edit by Subburam.",
     tools: [],
-    mediaUrl: "",
+    embedUrl: "https://www.instagram.com/reel/DXxUBOCkshm/embed",
+    url: "https://www.instagram.com/reel/DXxUBOCkshm/",
     visual: "story",
   },
   {
@@ -35,10 +36,11 @@ export const projects = [
     title: "AI VISUAL\nEXPERIMENTS",
     category: "GENERATIVE / RESEARCH",
     concept:
-      "A home for original image and video experiments, with prompts, process notes and the final visual side by side.",
-    contribution: "Add your experiment, prompt and original output after testing.",
+      "An AI-focused visual experiment presented as an Instagram Reel.",
+    contribution: "Video and edit by Subburam.",
     tools: [],
-    mediaUrl: "",
+    embedUrl: "https://www.instagram.com/reel/DgmyauOoPyi/embed",
+    url: "https://www.instagram.com/reel/DgmyauOoPyi/",
     visual: "experiment",
   },
   {
@@ -47,24 +49,12 @@ export const projects = [
     title: "RAVI GYM\nSTORIES",
     category: "SOCIAL CONTENT / INSTAGRAM",
     concept:
-      "Instagram Stories created for Ravi Gym, Peravurani. Visit the page to see the original stories and highlights.",
-    contribution: "Creative work by Subburam.",
+      "A social video made for Ravi Gym, Peravurani, shared as an Instagram Reel.",
+    contribution: "Video and edit by Subburam.",
     tools: [],
-    mediaUrl: "",
-    url: "https://www.instagram.com/_ravi_gym_pvi/",
+    embedUrl: "https://www.instagram.com/reel/DSFQnnVkcYG/embed",
+    url: "https://www.instagram.com/reel/DSFQnnVkcYG/",
     visual: "reel",
-  },
-  {
-    id: "creative-video-editing",
-    number: "04",
-    title: "CREATIVE VIDEO\nEDITING",
-    category: "EDIT / SOUND / COLOR",
-    concept:
-      "An edit-led showcase for pacing, transitions, sound choices and visual storytelling across a complete sequence.",
-    contribution: "Add your role and finished edit when this project is ready.",
-    tools: [],
-    mediaUrl: "",
-    visual: "editing",
   },
 ];
 

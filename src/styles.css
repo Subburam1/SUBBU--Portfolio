@@ -458,10 +458,11 @@ button { font: inherit; }
 .project-row-reverse { grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr); }
 .project-row-reverse .project-visual-button { order: 2; }
 .project-row-reverse .project-copy { order: 1; }
-.project-row:nth-child(even) .project-visual-button { width: 89%; justify-self: end; }
+.project-row:nth-child(even) .project-visual-button:not(.project-visual-instagram) { width: 89%; justify-self: end; }
 .project-visual-button { position: relative; display: block; width: 100%; aspect-ratio: 1.48 / 1; overflow: hidden; padding: 0; border: 1px solid #41403b; background: #171715; cursor: pointer; text-align: left; }
-.project-row:nth-child(3) .project-visual-button { width: min(100%, 410px); aspect-ratio: .94 / 1; }
+.project-visual-instagram { width: min(100%, 380px); aspect-ratio: 9 / 16; justify-self: center; cursor: default; }
 .project-visual-button .scene-preview, .project-visual { position: absolute; width: 100%; height: 100%; min-height: 0; inset: 0; }
+.project-instagram-embed { display: block; border: 0; background: #090909; }
 .project-visual-button .scene-topline, .project-visual-button .scene-bottomline { padding: 18px; font-size: 7px; }
 .project-visual-button .scene-glyph { font-size: clamp(42px, 6vw, 77px); }
 .project-visual-button .scene-experiment .scene-glyph { font-family: Georgia, serif; font-weight: 400; }
@@ -469,7 +470,7 @@ button { font: inherit; }
 .project-visual-button .scene-editing .scene-glyph { font-size: clamp(70px, 10vw, 117px); }
 .project-image { display: block; background: #171715; object-fit: cover; }
 .project-visual-tag { position: absolute; z-index: 4; top: 13px; left: 13px; padding: 6px 8px; background: rgb(16 16 15 / 75%); color: #c6c2b9; font-family: var(--font-mono); font-size: 7px; letter-spacing: .1em; }
-.project-visual-open { position: absolute; z-index: 4; right: 14px; bottom: 14px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgb(255 255 255 / 45%); background: rgb(16 16 15 / 30%); color: var(--orange); transition: background .2s ease, color .2s ease; }
+.project-visual-open { position: absolute; z-index: 4; right: 14px; bottom: 14px; display: grid; width: 38px; height: 38px; place-items: center; padding: 0; border: 1px solid rgb(255 255 255 / 45%); background: rgb(16 16 15 / 30%); color: var(--orange); cursor: pointer; font: inherit; transition: background .2s ease, color .2s ease; }
 .project-visual-button:hover .project-visual-open { background: var(--orange); color: #16120f; }
 .project-copy { max-width: 480px; }
 .project-meta { display: flex; justify-content: space-between; gap: 12px; color: #89867f; font-family: var(--font-mono); font-size: 8px; letter-spacing: .09em; }
@@ -491,8 +492,10 @@ button { font: inherit; }
 .project-dialog-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .icon-button { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
 .icon-button:hover { border-color: var(--orange); color: var(--orange); }
-.project-dialog-media { height: clamp(190px, 35vw, 330px); margin-top: 20px; overflow: hidden; border: 1px solid var(--line); }
+.project-dialog-media { position: relative; height: clamp(190px, 35vw, 330px); margin-top: 20px; overflow: hidden; border: 1px solid var(--line); }
 .project-dialog-media .scene-preview, .project-dialog-media .project-image { width: 100%; height: 100%; }
+.project-dialog-media .project-instagram-embed { position: absolute; width: 100%; height: 100%; inset: 0; }
+.project-dialog-media-instagram { width: min(100%, 380px); height: auto; aspect-ratio: 9 / 16; margin-inline: auto; }
 .project-dialog h2 { margin: 20px 0; font-family: var(--font-display); font-size: clamp(32px, 6vw, 58px); letter-spacing: -.035em; line-height: .95; }
 .project-dialog-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-top: 17px; border-top: 1px solid var(--line); }
 .project-dialog-facts > div > span { color: var(--orange); font-family: var(--font-mono); font-size: 8px; letter-spacing: .1em; }
@@ -692,7 +695,8 @@ button { font: inherit; }
   .showreel-play svg { width: 18px; }
   .media-note { font-size: 7px; line-height: 1.6; }
   .project-row, .project-row-reverse { grid-template-columns: 1fr; gap: 24px; padding: 30px 0 34px; }
-  .project-row-reverse .project-visual-button, .project-row:nth-child(even) .project-visual-button, .project-row:nth-child(3) .project-visual-button { order: initial; width: 100%; aspect-ratio: 1.35 / 1; }
+  .project-row-reverse .project-visual-button:not(.project-visual-instagram), .project-row:nth-child(even) .project-visual-button:not(.project-visual-instagram) { order: initial; width: 100%; aspect-ratio: 1.35 / 1; }
+  .project-row .project-visual-instagram { order: initial; width: min(100%, 380px); aspect-ratio: 9 / 16; justify-self: center; }
   .project-row-reverse .project-copy { order: initial; }
   .project-copy h3 { margin: 18px 0 14px; font-size: clamp(40px, 10vw, 60px); }
   .project-copy > p { font-size: 11px; }

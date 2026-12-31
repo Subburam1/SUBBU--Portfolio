@@ -6,6 +6,19 @@ import Reveal from "./Reveal.jsx";
 import ScenePreview from "./ScenePreview.jsx";
 
 function Media({ project, className = "" }) {
+  if (project.embedUrl) {
+    return (
+      <iframe
+        className={`project-instagram-embed ${className}`}
+        src={project.embedUrl}
+        title={`${project.title.replace("\n", " ")} Instagram Reel`}
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+    );
+  }
   if (!project.mediaUrl) return <ScenePreview kind={project.visual} className={className} />;
   if (project.mediaType === "image") {
     return <img className={`project-image ${className}`} src={project.mediaUrl} alt={`${project.title.replace("\n", " ")} original project artwork`} loading="lazy" />;
@@ -30,7 +43,7 @@ function ProjectDialog({ project, onClose }) {
       }
       if (event.key !== "Tab") return;
       const dialog = closeButtonRef.current?.closest("[role='dialog']");
-      const focusable = dialog?.querySelectorAll("a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex='-1'])");
+      const focusable = dialog?.querySelectorAll("a[href], button:not([disabled]), iframe, video[controls], [tabindex]:not([tabindex='-1'])");
       if (!focusable?.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -76,7 +89,7 @@ function ProjectDialog({ project, onClose }) {
           <p className="eyebrow"><span>{project.number}</span> PROJECT NOTES / {project.category}</p>
           <button ref={closeButtonRef} className="icon-button" type="button" onClick={onClose} aria-label="Close project details"><X size={20} /></button>
         </div>
-        <div className="project-dialog-media"><Media project={project} /></div>
+        <div className={`project-dialog-media${project.embedUrl ? " project-dialog-media-instagram" : ""}`}><Media project={project} /></div>
         <h2 id="project-dialog-title">{project.title.replace("\n", " ")}</h2>
         <div className="project-dialog-facts">
           <div><span>CREATIVE CONCEPT</span><p>{project.concept}</p></div>
@@ -88,10 +101,10 @@ function ProjectDialog({ project, onClose }) {
         </div>
         {project.url && (
           <a className="text-link project-external-link" href={project.url} target="_blank" rel="noreferrer">
-            VIEW INSTAGRAM PAGE <ArrowUpRight size={16} />
+            WATCH ON INSTAGRAM <ArrowUpRight size={16} />
           </a>
         )}
-        <p className="media-note"><span className="orange-dot" /> {project.url ? "ORIGINAL STORIES AND HIGHLIGHTS ON INSTAGRAM" : "PROJECT PLACEHOLDER — REPLACE WITH YOUR OWN WORK"}</p>
+        <p className="media-note"><span className="orange-dot" /> {project.embedUrl ? "ORIGINAL REEL EMBEDDED FROM INSTAGRAM" : "PROJECT PLACEHOLDER — REPLACE WITH YOUR OWN WORK"}</p>
       </motion.section>
     </motion.div>
   );
@@ -107,30 +120,50 @@ export default function ProjectShowcase() {
       <Reveal className="section-heading">
         <div>
           <p className="eyebrow"><span>04</span> A FEW DIRECTIONS / WORK</p>
-          <h2 id="work-title">MADE OF<br /><span>WHAT-IFS.</span></h2>
+          <h2 id="work-title">SELECTED<br /><span>WORK.</span></h2>
         </div>
         <p className="section-intro">
-          Four spaces for real edits, original experiments and the thinking
-          behind them. <em>No borrowed footage. No invented credits.</em>
+          Three original Reels across storytelling, AI visuals and Ravi Gym.
+          <em> Each video keeps its original portrait format.</em>
         </p>
       </Reveal>
 
       <div className="project-list">
         {projects.map((project, index) => (
           <Reveal key={project.id} className={`project-row${index % 2 ? " project-row-reverse" : ""}`} delay={index * 0.04}>
-            <motion.button
-              className="project-visual-button"
-              type="button"
-              onClick={() => setSelectedProject(project)}
-              aria-label={`View ${project.title.replace("\n", " ")} project details`}
-              whileHover={reduceMotion ? undefined : { scale: 1.012 }}
-            >
-              <Media project={project} className="project-visual" />
-              <span className="project-visual-tag">{project.url ? "INSTAGRAM / " : "MEDIA SLOT / "}{project.number}</span>
-              <span className="project-visual-open"><ArrowUpRight size={18} /></span>
-            </motion.button>
+            {project.embedUrl ? (
+              <motion.div
+                className="project-visual-button project-visual-instagram"
+                role="group"
+                aria-label={`${project.title.replace("\n", " ")} Instagram Reel`}
+                whileHover={reduceMotion ? undefined : { scale: 1.012 }}
+              >
+                <Media project={project} className="project-visual" />
+                <span className="project-visual-tag">INSTAGRAM REEL / {project.number}</span>
+                <button
+                  className="project-visual-open"
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  aria-label={`Open ${project.title.replace("\n", " ")} project notes`}
+                >
+                  <ArrowUpRight size={18} />
+                </button>
+              </motion.div>
+            ) : (
+              <motion.button
+                className="project-visual-button"
+                type="button"
+                onClick={() => setSelectedProject(project)}
+                aria-label={`View ${project.title.replace("\n", " ")} project details`}
+                whileHover={reduceMotion ? undefined : { scale: 1.012 }}
+              >
+                <Media project={project} className="project-visual" />
+                <span className="project-visual-tag">MEDIA SLOT / {project.number}</span>
+                <span className="project-visual-open"><ArrowUpRight size={18} /></span>
+              </motion.button>
+            )}
             <div className="project-copy">
-              <div className="project-meta"><span>{project.number} / 04</span><span>{project.category}</span></div>
+              <div className="project-meta"><span>{project.number} / {String(projects.length).padStart(2, "0")}</span><span>{project.category}</span></div>
               <h3>{project.title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3>
               <p>{project.concept}</p>
               <div className="project-credit"><span>CONTRIBUTION</span><p>{project.contribution}</p></div>
@@ -143,7 +176,7 @@ export default function ProjectShowcase() {
         ))}
       </div>
 
-      <p className="work-footnote"><Plus size={14} /> THESE ARE EDITABLE PLACEHOLDERS. ADD YOUR ORIGINAL MEDIA AND PROJECT DETAILS IN <code>src/data/portfolio.js</code>.</p>
+      <p className="work-footnote"><Plus size={14} /> ORIGINAL INSTAGRAM REELS / TAP THE ARROW TO OPEN PROJECT NOTES.</p>
 
       <AnimatePresence>
         {selectedProject && (

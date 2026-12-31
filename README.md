@@ -17,4 +17,4 @@ The site is configured for the `SUBBU--Portfolio` repository and deploys automat
 
 ## Project media
 
-The Ravi Gym Stories project links to the Instagram page for the original stories and highlights. No Instagram media is copied into this repository.
+Selected projects embed their original Instagram Reels in portrait 9:16 frames. The videos remain hosted by Instagram and are not copied into this repository.
