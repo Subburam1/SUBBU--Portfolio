@@ -66,8 +66,18 @@ export default function Showreel() {
       </Reveal>
 
       <Reveal className="showreel-frame-wrap" delay={0.08}>
-        <div className="showreel-frame" ref={frameRef}>
-          {profile.showreelUrl ? (
+        <div className={`showreel-frame${profile.showreelEmbedUrl ? " showreel-frame-instagram" : ""}`} ref={frameRef}>
+          {profile.showreelEmbedUrl ? (
+            <iframe
+              className="showreel-embed"
+              src={profile.showreelEmbedUrl}
+              title="Subburam's Instagram reel"
+              allow="autoplay; encrypted-media; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          ) : profile.showreelUrl ? (
             <video
               ref={videoRef}
               className="showreel-video"
@@ -82,20 +92,24 @@ export default function Showreel() {
           ) : (
             <ScenePreview kind="reelCover" className="showreel-preview" />
           )}
-          <div className="showreel-overlay" aria-hidden="true">
-            <span className="showreel-watermark">SUBBURAM / VISUAL LAB</span>
-            <span className="showreel-duration">16:9 <i /> ORIGINAL FOOTAGE SLOT</span>
-          </div>
-          <button
-            className={`showreel-play${playing ? " is-playing" : ""}`}
-            type="button"
-            onClick={togglePlayback}
-            aria-label={playing ? "Pause showreel" : profile.showreelUrl ? "Play showreel" : "Showreel video not configured"}
-          >
-            {playing ? <Pause size={21} fill="currentColor" /> : <Play size={21} fill="currentColor" />}
-          </button>
+          {!profile.showreelEmbedUrl && (
+            <>
+              <div className="showreel-overlay" aria-hidden="true">
+                <span className="showreel-watermark">SUBBURAM / VISUAL LAB</span>
+                <span className="showreel-duration">16:9 <i /> ORIGINAL FOOTAGE SLOT</span>
+              </div>
+              <button
+                className={`showreel-play${playing ? " is-playing" : ""}`}
+                type="button"
+                onClick={togglePlayback}
+                aria-label={playing ? "Pause showreel" : profile.showreelUrl ? "Play showreel" : "Showreel video not configured"}
+              >
+                {playing ? <Pause size={21} fill="currentColor" /> : <Play size={21} fill="currentColor" />}
+              </button>
+            </>
+          )}
           <div className="showreel-controls">
-            <span className="showreel-control-caption"><Volume2 size={14} /> SOUND ON / STORY FIRST</span>
+            {!profile.showreelEmbedUrl && <span className="showreel-control-caption"><Volume2 size={14} /> SOUND ON / STORY FIRST</span>}
             <button type="button" onClick={enterFullscreen} aria-label="Toggle fullscreen">
               <Maximize size={17} />
             </button>
@@ -116,7 +130,12 @@ export default function Showreel() {
           </AnimatePresence>
         </div>
       </Reveal>
-      <p className="media-note"><span className="orange-dot" /> {profile.showreelUrl ? "ORIGINAL SHOWREEL CONNECTED" : "NO FOOTAGE ADDED YET — READY FOR YOUR ORIGINAL SHOWREEL"}</p>
+      {profile.showreelLink && (
+        <a className="text-link showreel-instagram-link" href={profile.showreelLink} target="_blank" rel="noreferrer">
+          WATCH ON INSTAGRAM <Play size={14} />
+        </a>
+      )}
+      <p className="media-note"><span className="orange-dot" /> {profile.showreelEmbedUrl ? "ORIGINAL INSTAGRAM REEL EMBEDDED" : profile.showreelUrl ? "ORIGINAL SHOWREEL CONNECTED" : "NO FOOTAGE ADDED YET — READY FOR YOUR ORIGINAL SHOWREEL"}</p>
     </section>
   );
 }

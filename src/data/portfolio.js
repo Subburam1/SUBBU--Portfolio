@@ -6,6 +6,8 @@ export const profile = {
   location: "THANJAVUR, TAMIL NADU",
   tagline: "Turning Ideas Into Visual Experiences.",
   showreelUrl: "",
+  showreelEmbedUrl: "https://www.instagram.com/reel/DaN75qATKqz/embed",
+  showreelLink: "https://www.instagram.com/reel/DaN75qATKqz/",
   resumeUrl: "/SUBBURAM-Resume.pdf",
   socials: {
     LinkedIn: "",
